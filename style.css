@@ -229,6 +229,27 @@ h1 {
   transition: background .2s ease, transform .2s ease;
 }
 .file:hover { background: rgba(255,255,255,.17); transform: translateY(-4px); }
+.pdf-open {
+  width: 100%; display: flex; flex-direction: column; padding: 0;
+  border: 0; background: transparent; color: inherit; font: inherit; text-align: left;
+  cursor: pointer;
+}
+.copy-file {
+  width: calc(100% - 32px); margin: 0 16px 14px; padding: 9px 12px;
+  border: 1px solid rgba(255,255,255,.22); border-radius: 999px;
+  background: rgba(255,255,255,.12); color: var(--text); font: inherit;
+  font-size: .82rem; font-weight: 700; cursor: pointer;
+}
+.copy-file:hover { background: rgba(255,255,255,.22); }
+.copy-status {
+  position: fixed; left: 50%; bottom: 24px; z-index: 100;
+  max-width: calc(100% - 32px); transform: translate(-50%, 20px);
+  padding: 10px 16px; border: 1px solid rgba(255,255,255,.24);
+  border-radius: 999px; background: rgba(11,14,34,.94); color: var(--text);
+  box-shadow: 0 12px 40px rgba(0,0,0,.35); opacity: 0; pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.copy-status.visible { opacity: 1; transform: translate(-50%, 0); }
 .pdf-thumb {
   width: 100%; height: 260px; object-fit: cover; object-position: top;
   background: #fff; border-bottom: 1px solid rgba(255,255,255,.14);

@@ -26,6 +26,58 @@
   const scheduleText = c => c.schedule
     ? c.schedule.day + " • " + c.schedule.date + " • " + c.schedule.time
     : "";
+  const copyStatus = h("div", { class: "copy-status", role: "status", "aria-live": "polite" });
+  document.body.append(copyStatus);
+
+  async function copyPdf(c, f) {
+    const url = filePath(c, f);
+    const name = fileName(f);
+    copyStatus.textContent = "Copying file...";
+    copyStatus.classList.add("visible");
+    try {
+      if (location.protocol === "file:") {
+        throw new Error("Open the website through Live Server (localhost), then copy the PDF.");
+      }
+      const response = await fetch(url);
+      if (!response.ok) throw new Error("Could not read the PDF file.");
+      const blob = await response.blob();
+      const pdf = blob.type === "application/pdf" ? blob : new Blob([blob], { type: "application/pdf" });
+
+      if (navigator.clipboard && typeof ClipboardItem !== "undefined") {
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ "application/pdf": pdf })]);
+          copyStatus.textContent = "PDF copied — paste it into the AI chat.";
+          window.setTimeout(() => copyStatus.classList.remove("visible"), 3500);
+          return;
+        } catch (_) {
+          // Clipboard PDF support is browser-dependent; continue to a file share/download fallback.
+        }
+      }
+
+      const file = new File([pdf], name, { type: "application/pdf" });
+      if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+        copyStatus.textContent = "Choose an app or AI chat to share the PDF.";
+        await navigator.share({ files: [file], title: fileTitle(f) });
+        copyStatus.textContent = "PDF shared.";
+      } else {
+        const downloadUrl = URL.createObjectURL(pdf);
+        const link = document.createElement("a");
+        link.href = downloadUrl;
+        link.download = name;
+        link.click();
+        window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+        copyStatus.textContent =
+          "This browser cannot copy PDFs directly. The file was downloaded so you can upload or attach it.";
+      }
+    } catch (error) {
+      copyStatus.textContent =
+        error.name === "AbortError"
+          ? "Sharing cancelled."
+          : (error.message || "Could not prepare the PDF.");
+    } finally {
+      window.setTimeout(() => copyStatus.classList.remove("visible"), 3500);
+    }
+  }
 
   /* ---------- home ---------- */
   function renderHome() {
@@ -60,7 +112,8 @@
         (fileTitle(f) + " " + fileName(f)).toLowerCase().includes(q));
       list.replaceChildren(...shown.map(f =>
         h("li", { class: "pdf-card" },
-          h("button", { class: "file", type: "button", onclick: () => openPdf(c, f) },
+          h("div", { class: "file" },
+            h("button", { class: "pdf-open", type: "button", onclick: () => openPdf(c, f) },
             fileThumb(f)
               ? h("img", { class: "pdf-thumb", src: fileThumb(f), alt: "", loading: "lazy" })
               : h("span", { class: "pdf-thumb pdf-placeholder" }, "PDF"),
@@ -69,6 +122,13 @@
               h("span", { class: "pdf-name" }, fileName(f)),
               h("span", { class: "go" }, "Open PDF")
             )
+            ),
+            h("button", {
+              class: "copy-file",
+              type: "button",
+              "data-copy": fileName(f),
+              onclick: () => copyPdf(c, f)
+            }, "Copy file")
           )
         )
       ));
