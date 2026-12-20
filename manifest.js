@@ -9,7 +9,48 @@ window.COURSES = [
       "date": "29 December 2026",
       "time": "1:00 PM – 3:00 PM"
     },
-    "files": []
+    "files": [
+      {
+        "name": "Lec01.pdf",
+        "title": "Lecture 01  — Foundations of Big Data and Analytics",
+        "thumbnail": "courses/big-data-analysis/thumbnails/eaaea95d7b1a3239.png"
+      },
+      {
+        "name": "Lec02.pdf",
+        "title": "Lecture 02  — From a Question to a Deployed Decision",
+        "thumbnail": "courses/big-data-analysis/thumbnails/7b85e7983bf34c0b.png"
+      },
+      {
+        "name": "Lec03.pdf",
+        "title": "Big Data Analytics  •  Lecture 03",
+        "thumbnail": "courses/big-data-analysis/thumbnails/6c7eb847fad3ca8f.png"
+      },
+      {
+        "name": "Lec04.pdf",
+        "title": "Big Data Analytics  •  Lecture 05",
+        "thumbnail": "courses/big-data-analysis/thumbnails/955bacb3967a4e2e.png"
+      },
+      {
+        "name": "Lec05.pdf",
+        "title": "Big Data Analytics  •  Lecture 06",
+        "thumbnail": "courses/big-data-analysis/thumbnails/4b0ac5ff9be53d07.png"
+      },
+      {
+        "name": "Lec07.pdf",
+        "title": "11/26/2026",
+        "thumbnail": "courses/big-data-analysis/thumbnails/7f3d18d191a9de98.png"
+      },
+      {
+        "name": "Lec10.pdf",
+        "title": "11/26/2026",
+        "thumbnail": "courses/big-data-analysis/thumbnails/7d60899b117c3704.png"
+      },
+      {
+        "name": "Spark.pdf",
+        "title": "Big Data Analytics  •  Lecture 07",
+        "thumbnail": "courses/big-data-analysis/thumbnails/3a9599a3a2e5ee27.png"
+      }
+    ]
   },
   {
     "title": "Distributed Database Systems",
@@ -20,7 +61,43 @@ window.COURSES = [
       "date": "31 December 2026",
       "time": "1:00 PM – 3:00 PM"
     },
-    "files": []
+    "files": [
+      {
+        "name": "02c_Query_Intro_ozsu_ch6.pdf",
+        "title": "Overview of distributed query",
+        "thumbnail": "courses/distributed-database-systems/thumbnails/abfde978b1c185e2.png"
+      },
+      {
+        "name": "2h_Reliability_ozsu_ch12.pdf",
+        "title": "Distributed DBMS reliability",
+        "thumbnail": "courses/distributed-database-systems/thumbnails/928863f0ff451457.png"
+      },
+      {
+        "name": "24042020_querry processing and optimization and centralized Vs distributed database.pdf",
+        "title": "Microsoft Word - query processing and optimization",
+        "thumbnail": "courses/distributed-database-systems/thumbnails/1cdddb9e009d14e7.png"
+      },
+      {
+        "name": "dis ds course notes 2025-2026.pdf",
+        "title": "Characterization of distributed systems",
+        "thumbnail": "courses/distributed-database-systems/thumbnails/b426387c609956ac.png"
+      },
+      {
+        "name": "Distributed Database.pdf",
+        "title": "CamScanner",
+        "thumbnail": "courses/distributed-database-systems/thumbnails/eafa2d87d662c410.png"
+      },
+      {
+        "name": "III-I-DDB-NOTES-R22-compressed.pdf",
+        "title": "DISTRIBUTED DATABASES (R22CSE3146)",
+        "thumbnail": "courses/distributed-database-systems/thumbnails/8e98c1bf42201298.png"
+      },
+      {
+        "name": "NoSQL.pdf",
+        "title": "NoSQL",
+        "thumbnail": "courses/distributed-database-systems/thumbnails/eaeb1ae4f2fe0c91.png"
+      }
+    ]
   },
   {
     "title": "Introduction to Social Networks",
@@ -32,15 +109,51 @@ window.COURSES = [
       "time": "1:00 PM – 3:00 PM"
     },
     "files": [
-      "FCDS GN Lecture 1 - Introduction - Fall 2026-2027.pdf",
-      "FCDS GN Lecture 2 - Graph Representation - Fall 2026-2027.pdf",
-      "FCDS GN Lecture 3 - Graph Representation 2 - Fall 2026-2027.pdf",
-      "FCDS GN Lecture 4 - Matrix Representation - Fall 2026-2027.pdf",
-      "FCDS GN Lecture 5 - Qunatifying a Network - Fall 2026-2027.pdf",
-      "FCDS GN Lecture 6 - Network Centrality - Fall 2026-2027.pdf",
-      "FCDS GN Lecture 7 - The Web as a Graph - Fall 2026-2027.pdf",
-      "FCDS GN Lecture 8 - Community Detection - Fall 2026-2027.pdf",
-      "Lecture 9 - Network Centrality 2.pdf"
+      {
+        "name": "FCDS GN Lecture 1 - Introduction - Fall 2026-2027.pdf",
+        "title": "PowerPoint Presentation",
+        "thumbnail": "courses/introduction-to-social-networks/thumbnails/7cd79e15b4cc2d6d.png"
+      },
+      {
+        "name": "FCDS GN Lecture 2 - Graph Representation - Fall 2026-2027.pdf",
+        "title": "PowerPoint Presentation",
+        "thumbnail": "courses/introduction-to-social-networks/thumbnails/be80da25fc0ba26a.png"
+      },
+      {
+        "name": "FCDS GN Lecture 3 - Graph Representation 2 - Fall 2026-2027.pdf",
+        "title": "PowerPoint Presentation",
+        "thumbnail": "courses/introduction-to-social-networks/thumbnails/7a1e4097216b3140.png"
+      },
+      {
+        "name": "FCDS GN Lecture 4 - Matrix Representation - Fall 2026-2027.pdf",
+        "title": "PowerPoint Presentation",
+        "thumbnail": "courses/introduction-to-social-networks/thumbnails/44be130ca7c931e6.png"
+      },
+      {
+        "name": "FCDS GN Lecture 5 - Qunatifying a Network - Fall 2026-2027.pdf",
+        "title": "PowerPoint Presentation",
+        "thumbnail": "courses/introduction-to-social-networks/thumbnails/160d90758d431927.png"
+      },
+      {
+        "name": "FCDS GN Lecture 6 - Network Centrality - Fall 2026-2027.pdf",
+        "title": "PowerPoint Presentation",
+        "thumbnail": "courses/introduction-to-social-networks/thumbnails/bcf5f16fb58fb0a4.png"
+      },
+      {
+        "name": "FCDS GN Lecture 7 - The Web as a Graph - Fall 2026-2027.pdf",
+        "title": "PowerPoint Presentation",
+        "thumbnail": "courses/introduction-to-social-networks/thumbnails/754e41de0d845af4.png"
+      },
+      {
+        "name": "FCDS GN Lecture 8 - Community Detection - Fall 2026-2027.pdf",
+        "title": "Community",
+        "thumbnail": "courses/introduction-to-social-networks/thumbnails/64290a6e94e76909.png"
+      },
+      {
+        "name": "Lecture 9 - Network Centrality 2.pdf",
+        "title": "PowerPoint Presentation",
+        "thumbnail": "courses/introduction-to-social-networks/thumbnails/ca83958b0ab05e5e.png"
+      }
     ]
   },
   {
@@ -52,7 +165,63 @@ window.COURSES = [
       "date": "9 January 2027",
       "time": "1:00 PM – 3:00 PM"
     },
-    "files": []
+    "files": [
+      {
+        "name": "1 Queue 1.pdf",
+        "title": "1 Queue 1",
+        "thumbnail": "courses/simulations/thumbnails/5981b8b85f9f855c.png"
+      },
+      {
+        "name": "2 Inventory Systems.pdf",
+        "title": "Inventory Systems",
+        "thumbnail": "courses/simulations/thumbnails/aecb786f91450e20.png"
+      },
+      {
+        "name": "3 News dealer’s problem.pdf",
+        "title": "News dealer’s problem",
+        "thumbnail": "courses/simulations/thumbnails/3d0de2121c1fa03f.png"
+      },
+      {
+        "name": "4 Monte Carlo.pdf",
+        "title": "Monte Carlo Method",
+        "thumbnail": "courses/simulations/thumbnails/bf7c17ae0b72f797.png"
+      },
+      {
+        "name": "6 Random number generation.pdf",
+        "title": "Random Number",
+        "thumbnail": "courses/simulations/thumbnails/369ab33638973b96.png"
+      },
+      {
+        "name": "7 Distributions 1.pdf",
+        "title": "Distributions",
+        "thumbnail": "courses/simulations/thumbnails/f0e21658bc912902.png"
+      },
+      {
+        "name": "8 Distributions 2.pdf",
+        "title": "Discrete Distributions",
+        "thumbnail": "courses/simulations/thumbnails/23b7ec497db8a32e.png"
+      },
+      {
+        "name": "8 Distributions 3.pdf",
+        "title": "Understanding Data Distribution",
+        "thumbnail": "courses/simulations/thumbnails/2d3fb3ccdc2a8bb8.png"
+      },
+      {
+        "name": "9  Variates.pdf",
+        "title": "Random Variates",
+        "thumbnail": "courses/simulations/thumbnails/4d7a4b8546f131e2.png"
+      },
+      {
+        "name": "10 Input modeling.pdf",
+        "title": "Input modeling",
+        "thumbnail": "courses/simulations/thumbnails/8903fa909ce8647a.png"
+      },
+      {
+        "name": "PERT.pdf",
+        "title": "PERT",
+        "thumbnail": "courses/simulations/thumbnails/81218105e2d4453f.png"
+      }
+    ]
   },
   {
     "title": "Data Compression Techniques",
@@ -64,12 +233,36 @@ window.COURSES = [
       "time": "1:00 PM – 3:00 PM"
     },
     "files": [
-      "1-Lecture 1 Introduction (1).pdf",
-      "2-part 2 Introduction to data compression (1).pdf",
-      "3-RLE and Huffman coding (1).pdf",
-      "4-Arithmetic Code.pdf",
-      "5-Golomb Code.pdf",
-      "6-Lecture 6 Dictionary compression (part 1) (1).pdf"
+      {
+        "name": "1-Lecture 1 Introduction (1).pdf",
+        "title": "Lecture 1",
+        "thumbnail": "courses/data-compression-techniques/thumbnails/d54ae3d3050cce30.png"
+      },
+      {
+        "name": "2-part 2 Introduction to data compression (1).pdf",
+        "title": "Signal Processing    Chapter 4: Discrete-Time Fourier Series     Dr/ Mahmoud Gamal",
+        "thumbnail": "courses/data-compression-techniques/thumbnails/00ac4e7804e94b6f.png"
+      },
+      {
+        "name": "3-RLE and Huffman coding (1).pdf",
+        "title": "Signal Processing    Chapter 4: Discrete-Time Fourier Series     Dr/ Mahmoud Gamal",
+        "thumbnail": "courses/data-compression-techniques/thumbnails/5cba76e5496031ba.png"
+      },
+      {
+        "name": "4-Arithmetic Code.pdf",
+        "title": "Signal Processing    Chapter 4: Discrete-Time Fourier Series     Dr/ Mahmoud Gamal",
+        "thumbnail": "courses/data-compression-techniques/thumbnails/dbe44d9996370d54.png"
+      },
+      {
+        "name": "5-Golomb Code.pdf",
+        "title": "Signal Processing    Chapter 4: Discrete-Time Fourier Series     Dr/ Mahmoud Gamal",
+        "thumbnail": "courses/data-compression-techniques/thumbnails/beeefcf1069ad9c0.png"
+      },
+      {
+        "name": "6-Lecture 6 Dictionary compression (part 1) (1).pdf",
+        "title": "Signal Processing    Chapter 4: Discrete-Time Fourier Series     Dr/ Mahmoud Gamal",
+        "thumbnail": "courses/data-compression-techniques/thumbnails/046c81b5ea8d6ae4.png"
+      }
     ]
   }
 ];

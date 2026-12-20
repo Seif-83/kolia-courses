@@ -17,8 +17,11 @@
     return el;
   }
 
+  const fileName = f => typeof f === "string" ? f : f.name;
+  const fileTitle = f => typeof f === "string" ? prettyName(f) : (f.title || prettyName(f.name));
+  const fileThumb = f => typeof f === "string" ? "" : (f.thumbnail || "");
   const prettyName = f => f.replace(/\.pdf$/i, "").replace(/[_]+/g, " ");
-  const filePath = (c, f) => "courses/" + c.folder + "/" + encodeURIComponent(f);
+  const filePath = (c, f) => "courses/" + c.folder + "/" + encodeURIComponent(fileName(f));
   const plural = n => n + (n === 1 ? " PDF" : " PDFs");
   const scheduleText = c => c.schedule
     ? c.schedule.day + " • " + c.schedule.date + " • " + c.schedule.time
@@ -53,13 +56,19 @@
 
     function draw() {
       const q = search.value.trim().toLowerCase();
-      const shown = c.files.filter(f => prettyName(f).toLowerCase().includes(q));
+      const shown = c.files.filter(f =>
+        (fileTitle(f) + " " + fileName(f)).toLowerCase().includes(q));
       list.replaceChildren(...shown.map(f =>
-        h("li", {},
+        h("li", { class: "pdf-card" },
           h("button", { class: "file", type: "button", onclick: () => openPdf(c, f) },
-            h("span", { class: "badge" }, "PDF"),
-            h("span", { class: "name" }, prettyName(f)),
-            h("span", { class: "go" }, "Open")
+            fileThumb(f)
+              ? h("img", { class: "pdf-thumb", src: fileThumb(f), alt: "", loading: "lazy" })
+              : h("span", { class: "pdf-thumb pdf-placeholder" }, "PDF"),
+            h("span", { class: "pdf-info" },
+              h("span", { class: "pdf-title" }, fileTitle(f)),
+              h("span", { class: "pdf-name" }, fileName(f)),
+              h("span", { class: "go" }, "Open PDF")
+            )
           )
         )
       ));
@@ -96,7 +105,7 @@
   /* ---------- viewer ---------- */
   function openPdf(c, f) {
     const url = filePath(c, f);
-    document.getElementById("viewer-title").textContent = prettyName(f);
+    document.getElementById("viewer-title").textContent = fileTitle(f);
     document.getElementById("viewer-open").href = url;
     document.getElementById("viewer-download").href = url;
     frame.src = url;

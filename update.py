@@ -8,8 +8,18 @@ Run it again every time you add, rename or delete a PDF.
 To add a new course, add a line to COURSES below:
     ("Course title", "folder-name", colour, day, date, time)
 """
-import json, re
+import hashlib
+import json
+import re
+import site
+import sys
 from pathlib import Path
+
+user_site = site.getusersitepackages()
+if user_site and user_site not in sys.path:
+    sys.path.append(user_site)
+
+import pymupdf
 
 COURSES = [
     ("Big Data Analysis",              "big-data-analysis",              215, "Tuesday",   "29 December 2026", "1:00 PM – 3:00 PM"),
@@ -28,8 +38,49 @@ data = []
 for title, folder, hue, day, date, time in COURSES:
     d = root / "courses" / folder
     d.mkdir(parents=True, exist_ok=True)
-    files = sorted((p.name for p in d.iterdir()
-                    if p.is_file() and p.suffix.lower() == ".pdf"), key=natural)
+    thumbnails = d / "thumbnails"
+    thumbnails.mkdir(exist_ok=True)
+    files = []
+    for pdf in sorted((p for p in d.iterdir()
+                       if p.is_file() and p.suffix.lower() == ".pdf"), key=lambda p: natural(p.name)):
+        document_title = ""
+        try:
+            doc = pymupdf.open(pdf)
+            if doc.page_count:
+                page = doc[0]
+                metadata_title = (doc.metadata or {}).get("title", "").strip()
+                lines = [line.strip() for line in page.get_text("text").splitlines()
+                         if line.strip()]
+                topic_line = next((line for line in lines
+                                   if re.search(r"\b(lecture|chapter|week)\b", line, re.I)
+                                   and 3 <= len(line) <= 120), "")
+                if topic_line:
+                    document_title = topic_line
+                if not document_title:
+                    metadata_is_good = (
+                        metadata_title
+                        and metadata_title.lower() not in (pdf.stem.lower(), "untitled")
+                        and not re.search(r"\.(pptx?|docx?)$", metadata_title, re.I)
+                    )
+                    document_title = (metadata_title if metadata_is_good else
+                                      next((line for line in lines if 3 <= len(line) <= 120),
+                                           pdf.stem))
+
+                thumb_name = hashlib.sha1(pdf.name.encode("utf-8")).hexdigest()[:16] + ".png"
+                thumb_path = thumbnails / thumb_name
+                rect = page.rect
+                scale = min(420 / rect.width, 560 / rect.height)
+                page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), alpha=False).save(thumb_path)
+            doc.close()
+        except Exception as exc:
+            print(f"Could not preview {pdf.name}: {exc}")
+            thumb_name = ""
+
+        files.append({
+            "name": pdf.name,
+            "title": document_title or pdf.stem,
+            "thumbnail": f"courses/{folder}/thumbnails/{thumb_name}" if thumb_name else "",
+        })
     data.append({
         "title": title,
         "folder": folder,
