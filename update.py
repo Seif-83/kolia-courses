@@ -6,17 +6,17 @@ which is the list of PDFs the website shows.
 Run it again every time you add, rename or delete a PDF.
 
 To add a new course, add a line to COURSES below:
-    ("Course title", "folder-name", colour)      # colour = hue from 0 to 360
+    ("Course title", "folder-name", colour, day, date, time)
 """
 import json, re
 from pathlib import Path
 
 COURSES = [
-    ("Big Data Analysis",           "big-data-analysis",           215),
-    ("Data Compression Techniques", "data-compression-techniques",  35),
-    ("Distributed Database Systems","distributed-database-systems",165),
-    ("Introduction to Social Networks","introduction-to-social-networks",330),
-    ("Simulations",                 "simulations",                 270),
+    ("Big Data Analysis",              "big-data-analysis",              215, "Tuesday",   "29 December 2026", "1:00 PM – 3:00 PM"),
+    ("Distributed Database Systems",   "distributed-database-systems",   165, "Thursday",  "31 December 2026", "1:00 PM – 3:00 PM"),
+    ("Introduction to Social Networks","introduction-to-social-networks", 330, "Saturday",  "2 January 2027",   "1:00 PM – 3:00 PM"),
+    ("Simulations",                    "simulations",                     270, "Saturday",  "9 January 2027",   "1:00 PM – 3:00 PM"),
+    ("Data Compression Techniques",    "data-compression-techniques",      35, "Monday",    "11 January 2027",  "1:00 PM – 3:00 PM"),
 ]
 
 root = Path(__file__).resolve().parent
@@ -25,12 +25,18 @@ def natural(s):
     return [int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", s)]
 
 data = []
-for title, folder, hue in COURSES:
+for title, folder, hue, day, date, time in COURSES:
     d = root / "courses" / folder
     d.mkdir(parents=True, exist_ok=True)
     files = sorted((p.name for p in d.iterdir()
                     if p.is_file() and p.suffix.lower() == ".pdf"), key=natural)
-    data.append({"title": title, "folder": folder, "hue": hue, "files": files})
+    data.append({
+        "title": title,
+        "folder": folder,
+        "hue": hue,
+        "schedule": {"day": day, "date": date, "time": time},
+        "files": files,
+    })
     print(f"{title}: {len(files)} PDF(s)")
 
 (root / "manifest.js").write_text(

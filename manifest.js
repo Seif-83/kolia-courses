@@ -4,31 +4,33 @@ window.COURSES = [
     "title": "Big Data Analysis",
     "folder": "big-data-analysis",
     "hue": 215,
+    "schedule": {
+      "day": "Tuesday",
+      "date": "29 December 2026",
+      "time": "1:00 PM – 3:00 PM"
+    },
     "files": []
-  },
-  {
-    "title": "Data Compression Techniques",
-    "folder": "data-compression-techniques",
-    "hue": 35,
-    "files": [
-      "1-Lecture 1 Introduction (1).pdf",
-      "2-part 2 Introduction to data compression (1).pdf",
-      "3-RLE and Huffman coding (1).pdf",
-      "4-Arithmetic Code.pdf",
-      "5-Golomb Code.pdf",
-      "6-Lecture 6 Dictionary compression (part 1) (1).pdf"
-    ]
   },
   {
     "title": "Distributed Database Systems",
     "folder": "distributed-database-systems",
     "hue": 165,
+    "schedule": {
+      "day": "Thursday",
+      "date": "31 December 2026",
+      "time": "1:00 PM – 3:00 PM"
+    },
     "files": []
   },
   {
     "title": "Introduction to Social Networks",
     "folder": "introduction-to-social-networks",
     "hue": 330,
+    "schedule": {
+      "day": "Saturday",
+      "date": "2 January 2027",
+      "time": "1:00 PM – 3:00 PM"
+    },
     "files": [
       "FCDS GN Lecture 1 - Introduction - Fall 2026-2027.pdf",
       "FCDS GN Lecture 2 - Graph Representation - Fall 2026-2027.pdf",
@@ -45,6 +47,29 @@ window.COURSES = [
     "title": "Simulations",
     "folder": "simulations",
     "hue": 270,
+    "schedule": {
+      "day": "Saturday",
+      "date": "9 January 2027",
+      "time": "1:00 PM – 3:00 PM"
+    },
     "files": []
+  },
+  {
+    "title": "Data Compression Techniques",
+    "folder": "data-compression-techniques",
+    "hue": 35,
+    "schedule": {
+      "day": "Monday",
+      "date": "11 January 2027",
+      "time": "1:00 PM – 3:00 PM"
+    },
+    "files": [
+      "1-Lecture 1 Introduction (1).pdf",
+      "2-part 2 Introduction to data compression (1).pdf",
+      "3-RLE and Huffman coding (1).pdf",
+      "4-Arithmetic Code.pdf",
+      "5-Golomb Code.pdf",
+      "6-Lecture 6 Dictionary compression (part 1) (1).pdf"
+    ]
   }
 ];

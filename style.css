@@ -120,6 +120,13 @@ h1 {
   max-width: 14ch;
 }
 .card:nth-child(n+4) h2 { max-width: 20ch; }
+.card .schedule {
+  align-self: flex-start;
+  max-width: 28ch;
+  color: rgba(244, 246, 255, .78);
+  font-size: .82rem;
+  line-height: 1.35;
+}
 
 /* ---------- course page ---------- */
 .pill {
@@ -134,6 +141,16 @@ h1 {
 
 .course-head { margin: 28px 0 32px; }
 .course-head h1 { font-size: clamp(2.2rem, 6vw, 4.2rem); max-width: 18ch; }
+.exam-schedule {
+  display: inline-flex;
+  margin-top: 18px !important;
+  padding: 10px 16px;
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 999px;
+  background: rgba(255,255,255,.11);
+  color: var(--text) !important;
+  font-size: .95rem !important;
+}
 .course-head .dot {
   display: inline-block; width: 14px; height: 14px; border-radius: 50%;
   background: hsl(var(--h) 95% 62%); box-shadow: 0 0 22px hsl(var(--h) 95% 62%);

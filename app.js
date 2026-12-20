@@ -20,6 +20,9 @@
   const prettyName = f => f.replace(/\.pdf$/i, "").replace(/[_]+/g, " ");
   const filePath = (c, f) => "courses/" + c.folder + "/" + encodeURIComponent(f);
   const plural = n => n + (n === 1 ? " PDF" : " PDFs");
+  const scheduleText = c => c.schedule
+    ? c.schedule.day + " • " + c.schedule.date + " • " + c.schedule.time
+    : "";
 
   /* ---------- home ---------- */
   function renderHome() {
@@ -28,7 +31,8 @@
       h("a", { class: "card glass", href: "#" + c.folder, style: "--h:" + c.hue },
         h("span", { class: "tint" }),
         h("span", { class: "count" }, plural(c.files.length)),
-        h("h2", {}, c.title)
+        h("h2", {}, c.title),
+        c.schedule ? h("span", { class: "schedule" }, scheduleText(c)) : ""
       )
     ));
     app.replaceChildren(
@@ -80,7 +84,8 @@
       h("div", { class: "course-head", style: "--h:" + c.hue },
         h("span", { class: "dot" }),
         h("h1", {}, c.title),
-        h("p", { class: "lede" }, plural(c.files.length))
+        h("p", { class: "lede" }, plural(c.files.length)),
+        c.schedule ? h("p", { class: "exam-schedule" }, scheduleText(c)) : ""
       ),
       panel
     );
