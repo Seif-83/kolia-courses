@@ -77,6 +77,55 @@ main {
   margin: 0 auto;
   padding: clamp(36px, 8vh, 88px) 0 64px;
 }
+
+.quick-tools {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+}
+.mobile-nav { display: none; }
+.quick-tools-label {
+  padding: 0 8px 0 10px;
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.quick-tools a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 999px;
+  background: rgba(255,255,255,.09);
+  font-size: .88rem;
+  font-weight: 650;
+  transition: background .2s ease, transform .2s ease;
+}
+.quick-tools a:hover {
+  background: rgba(255,255,255,.19);
+  transform: translateY(-2px);
+}
+.tool-mark {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 7px;
+  color: #fff;
+  font-size: .78rem;
+  font-weight: 800;
+}
+.chatgpt-mark { background: #18a37a; font-size: 1rem; }
+.claude-mark { background: #d97757; font-family: Georgia, serif; font-size: .9rem; }
 h1 {
   margin: 0;
   font-size: clamp(2.6rem, 7vw, 5.2rem);
@@ -237,6 +286,48 @@ h1 {
   .grid { grid-template-columns: 1fr; }
   .card { min-height: 170px; }
   .panel { padding: 14px; }
+  .quick-tools { display: none; }
+  main { padding-top: 36px; padding-bottom: 104px; }
+  .mobile-nav {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 30;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding: 7px;
+    border-radius: 24px;
+  }
+  .mobile-nav a {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 56px;
+    border-radius: 18px;
+    color: var(--muted);
+    font-size: .68rem;
+    font-weight: 700;
+  }
+  .mobile-nav a:active,
+  .mobile-nav a:hover { background: rgba(255,255,255,.14); color: var(--text); }
+  .mobile-nav svg { width: 22px; height: 22px; }
+  .mobile-tool-mark {
+    display: grid;
+    width: 22px;
+    height: 22px;
+    place-items: center;
+    border-radius: 7px;
+    color: #fff;
+    font-size: .72rem;
+  }
+  .chatgpt-mark { background: #18a37a; }
+  .claude-mark { background: #d97757; font-family: Georgia, serif; }
+  body.viewer-open .mobile-nav { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .orb { animation: none; }
