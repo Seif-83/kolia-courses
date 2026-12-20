@@ -10,7 +10,14 @@ window.COURSES = [
     "title": "Data Compression Techniques",
     "folder": "data-compression-techniques",
     "hue": 35,
-    "files": []
+    "files": [
+      "1-Lecture 1 Introduction (1).pdf",
+      "2-part 2 Introduction to data compression (1).pdf",
+      "3-RLE and Huffman coding (1).pdf",
+      "4-Arithmetic Code.pdf",
+      "5-Golomb Code.pdf",
+      "6-Lecture 6 Dictionary compression (part 1) (1).pdf"
+    ]
   },
   {
     "title": "Distributed Database Systems",
