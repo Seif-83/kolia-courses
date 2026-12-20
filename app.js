@@ -1,0 +1,128 @@
+(function () {
+  const courses = window.COURSES || [];
+  const app = document.getElementById("app");
+  const viewer = document.getElementById("viewer");
+  const frame = document.getElementById("viewer-frame");
+
+  /* tiny element helper (text is always set as text, never as HTML) */
+  function h(tag, attrs, ...kids) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (k === "class") el.className = v;
+      else if (k === "style") el.setAttribute("style", v);
+      else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v);
+    }
+    kids.flat().forEach(k => el.append(k instanceof Node ? k : document.createTextNode(k)));
+    return el;
+  }
+
+  const prettyName = f => f.replace(/\.pdf$/i, "").replace(/[_]+/g, " ");
+  const filePath = (c, f) => "courses/" + c.folder + "/" + encodeURIComponent(f);
+  const plural = n => n + (n === 1 ? " PDF" : " PDFs");
+
+  /* ---------- home ---------- */
+  function renderHome() {
+    document.title = "My Courses";
+    const grid = h("div", { class: "grid" }, courses.map(c =>
+      h("a", { class: "card glass", href: "#" + c.folder, style: "--h:" + c.hue },
+        h("span", { class: "tint" }),
+        h("span", { class: "count" }, plural(c.files.length)),
+        h("h2", {}, c.title)
+      )
+    ));
+    app.replaceChildren(
+      h("h1", {}, "My courses"),
+      h("p", { class: "lede" }, "Pick a course to open its PDFs."),
+      grid
+    );
+  }
+
+  /* ---------- course ---------- */
+  function renderCourse(c) {
+    document.title = c.title + " – My Courses";
+    const list = h("ul", { class: "files" });
+    const search = h("input", {
+      class: "search", type: "search", placeholder: "Search in " + c.title,
+      "aria-label": "Search PDFs", oninput: draw
+    });
+
+    function draw() {
+      const q = search.value.trim().toLowerCase();
+      const shown = c.files.filter(f => prettyName(f).toLowerCase().includes(q));
+      list.replaceChildren(...shown.map(f =>
+        h("li", {},
+          h("button", { class: "file", type: "button", onclick: () => openPdf(c, f) },
+            h("span", { class: "badge" }, "PDF"),
+            h("span", { class: "name" }, prettyName(f)),
+            h("span", { class: "go" }, "Open")
+          )
+        )
+      ));
+      if (!shown.length) {
+        list.replaceChildren(h("li", { class: "empty" },
+          c.files.length
+            ? h("strong", {}, "No match")
+            : [
+                h("strong", {}, "No PDFs yet"),
+                "Put your files in ", h("code", {}, "courses/" + c.folder + "/"),
+                " then run ", h("code", {}, "update.py"), "."
+              ],
+          c.files.length ? "Try a different word." : ""
+        ));
+      }
+    }
+
+    const panel = h("section", { class: "panel glass" },
+      c.files.length ? search : "", list);
+    app.replaceChildren(
+      h("a", { class: "pill glass", href: "#" }, "‹ All courses"),
+      h("div", { class: "course-head", style: "--h:" + c.hue },
+        h("span", { class: "dot" }),
+        h("h1", {}, c.title),
+        h("p", { class: "lede" }, plural(c.files.length))
+      ),
+      panel
+    );
+    panel.style.setProperty("--h", c.hue);
+    draw();
+  }
+
+  /* ---------- viewer ---------- */
+  function openPdf(c, f) {
+    const url = filePath(c, f);
+    document.getElementById("viewer-title").textContent = prettyName(f);
+    document.getElementById("viewer-open").href = url;
+    document.getElementById("viewer-download").href = url;
+    frame.src = url;
+    document.documentElement.classList.add("viewer-open");
+    document.body.classList.add("viewer-open");
+    viewer.showModal();
+  }
+  viewer.addEventListener("close", () => {
+    document.documentElement.classList.remove("viewer-open");
+    document.body.classList.remove("viewer-open");
+    frame.src = "about:blank";
+  });
+  document.getElementById("viewer-close").addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
+
+  /* ---------- cursor-following highlight on glass ---------- */
+  document.addEventListener("pointermove", e => {
+    const g = e.target.closest && e.target.closest(".glass");
+    if (!g) return;
+    const r = g.getBoundingClientRect();
+    g.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    g.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
+
+  /* ---------- routing by #folder ---------- */
+  function route() {
+    const slug = decodeURIComponent(location.hash.slice(1));
+    const c = courses.find(x => x.folder === slug);
+    c ? renderCourse(c) : renderHome();
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
