@@ -29,34 +29,23 @@
   const copyStatus = h("div", { class: "copy-status", role: "status", "aria-live": "polite" });
   document.body.append(copyStatus);
 
-  async function copyPdf(c, f) {
+  async function sendPdfToAi(c, f) {
     const url = filePath(c, f);
     const name = fileName(f);
-    copyStatus.textContent = "Copying file...";
+    copyStatus.textContent = "Preparing PDF...";
     copyStatus.classList.add("visible");
     try {
       if (location.protocol === "file:") {
-        throw new Error("Open the website through Live Server (localhost), then copy the PDF.");
+        throw new Error("Open the website through Live Server or HTTPS, then send the PDF.");
       }
       const response = await fetch(url);
       if (!response.ok) throw new Error("Could not read the PDF file.");
       const blob = await response.blob();
       const pdf = blob.type === "application/pdf" ? blob : new Blob([blob], { type: "application/pdf" });
 
-      if (navigator.clipboard && typeof ClipboardItem !== "undefined") {
-        try {
-          await navigator.clipboard.write([new ClipboardItem({ "application/pdf": pdf })]);
-          copyStatus.textContent = "PDF copied — paste it into the AI chat.";
-          window.setTimeout(() => copyStatus.classList.remove("visible"), 3500);
-          return;
-        } catch (_) {
-          // Clipboard PDF support is browser-dependent; continue to a file share/download fallback.
-        }
-      }
-
       const file = new File([pdf], name, { type: "application/pdf" });
       if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
-        copyStatus.textContent = "Choose an app or AI chat to share the PDF.";
+        copyStatus.textContent = "Choose ChatGPT, Claude, or Files.";
         await navigator.share({ files: [file], title: fileTitle(f) });
         copyStatus.textContent = "PDF shared.";
       } else {
@@ -67,7 +56,7 @@
         link.click();
         window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
         copyStatus.textContent =
-          "This browser cannot copy PDFs directly. The file was downloaded so you can upload or attach it.";
+          "PDF downloaded. Open the AI chat and use Attach/Add files.";
       }
     } catch (error) {
       copyStatus.textContent =
@@ -127,8 +116,8 @@
               class: "copy-file",
               type: "button",
               "data-copy": fileName(f),
-              onclick: () => copyPdf(c, f)
-            }, "Copy file")
+              onclick: () => sendPdfToAi(c, f)
+            }, "Send / Download PDF")
           )
         )
       ));
