@@ -29,39 +29,56 @@
   const copyStatus = h("div", { class: "copy-status", role: "status", "aria-live": "polite" });
   document.body.append(copyStatus);
 
-  async function sendPdfToAi(c, f) {
+  async function sendPdf(c, f) {
     const url = filePath(c, f);
     const name = fileName(f);
     copyStatus.textContent = "Preparing PDF...";
     copyStatus.classList.add("visible");
+
     try {
       if (location.protocol === "file:") {
-        throw new Error("Open the website through Live Server or HTTPS, then send the PDF.");
+        throw new Error("Open the website through Live Server or HTTPS.");
       }
+
       const response = await fetch(url);
       if (!response.ok) throw new Error("Could not read the PDF file.");
       const blob = await response.blob();
-      const pdf = blob.type === "application/pdf" ? blob : new Blob([blob], { type: "application/pdf" });
-
+      const pdf = blob.type === "application/pdf"
+        ? blob
+        : new Blob([blob], { type: "application/pdf" });
       const file = new File([pdf], name, { type: "application/pdf" });
-      if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
-        copyStatus.textContent = "Choose ChatGPT, Claude, or Files.";
-        await navigator.share({ files: [file], title: fileTitle(f) });
-        copyStatus.textContent = "PDF shared.";
-      } else {
-        const downloadUrl = URL.createObjectURL(pdf);
-        const link = document.createElement("a");
-        link.href = downloadUrl;
-        link.download = name;
-        link.click();
-        window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
-        copyStatus.textContent =
-          "PDF downloaded. Open the AI chat and use Attach/Add files.";
+
+      if (navigator.clipboard && typeof ClipboardItem !== "undefined") {
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ "application/pdf": pdf })]);
+          copyStatus.textContent = "PDF copied. Paste where file paste is supported.";
+          window.setTimeout(() => copyStatus.classList.remove("visible"), 3500);
+          return;
+        } catch (_) {
+          // Clipboard file copying is browser-dependent; continue with share/download.
+        }
       }
+
+      if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+        copyStatus.textContent = "Choose an app or save location.";
+        await navigator.share({ files: [file], title: fileTitle(f) });
+        copyStatus.textContent = "PDF sent.";
+        return;
+      }
+
+      const downloadUrl = URL.createObjectURL(pdf);
+      const link = document.createElement("a");
+      link.href = downloadUrl;
+      link.download = name;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+      copyStatus.textContent = "PDF downloaded.";
     } catch (error) {
       copyStatus.textContent =
         error.name === "AbortError"
-          ? "Sharing cancelled."
+          ? "Cancelled."
           : (error.message || "Could not prepare the PDF.");
     } finally {
       window.setTimeout(() => copyStatus.classList.remove("visible"), 3500);
@@ -113,11 +130,10 @@
             )
             ),
             h("button", {
-              class: "copy-file",
+              class: "send-download-pdf",
               type: "button",
-              "data-copy": fileName(f),
-              onclick: () => sendPdfToAi(c, f)
-            }, "Send / Download PDF")
+              onclick: () => sendPdf(c, f)
+            }, "Copy")
           )
         )
       ));
