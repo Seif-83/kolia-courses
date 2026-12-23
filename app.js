@@ -30,8 +30,8 @@
   document.body.append(copyStatus);
 
   async function sendPdf(c, f) {
-    const url = filePath(c, f);
     const name = fileName(f);
+    const pdfUrl = new URL(filePath(c, f), location.href).href;
     copyStatus.textContent = "Preparing PDF...";
     copyStatus.classList.add("visible");
 
@@ -40,31 +40,40 @@
         throw new Error("Open the website through Live Server or HTTPS.");
       }
 
-      const response = await fetch(url);
+      if (navigator.share) {
+        let canShareUrl = true;
+        if (navigator.canShare) {
+          try {
+            canShareUrl = navigator.canShare({ title: fileTitle(f), url: pdfUrl });
+          } catch (_) {
+            canShareUrl = false;
+          }
+        }
+
+        if (canShareUrl) {
+          copyStatus.textContent = "Choose an app or save location.";
+          await navigator.share({ title: fileTitle(f), url: pdfUrl });
+          copyStatus.textContent = "PDF link shared.";
+          return;
+        }
+      }
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        try {
+          await navigator.clipboard.writeText(pdfUrl);
+          copyStatus.textContent = "PDF link copied.";
+          return;
+        } catch (_) {
+          // Continue with download if clipboard access is unavailable.
+        }
+      }
+
+      const response = await fetch(pdfUrl);
       if (!response.ok) throw new Error("Could not read the PDF file.");
       const blob = await response.blob();
       const pdf = blob.type === "application/pdf"
         ? blob
         : new Blob([blob], { type: "application/pdf" });
-      const file = new File([pdf], name, { type: "application/pdf" });
-
-      if (navigator.clipboard && typeof ClipboardItem !== "undefined") {
-        try {
-          await navigator.clipboard.write([new ClipboardItem({ "application/pdf": pdf })]);
-          copyStatus.textContent = "PDF copied. Paste where file paste is supported.";
-          window.setTimeout(() => copyStatus.classList.remove("visible"), 3500);
-          return;
-        } catch (_) {
-          // Clipboard file copying is browser-dependent; continue with share/download.
-        }
-      }
-
-      if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
-        copyStatus.textContent = "Choose an app or save location.";
-        await navigator.share({ files: [file], title: fileTitle(f) });
-        copyStatus.textContent = "PDF sent.";
-        return;
-      }
 
       const downloadUrl = URL.createObjectURL(pdf);
       const link = document.createElement("a");
