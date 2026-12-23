@@ -150,6 +150,11 @@ window.COURSES = [
         "thumbnail": "courses/introduction-to-social-networks/thumbnails/64290a6e94e76909.png"
       },
       {
+        "name": "FCDS GN Lecture 10 - Knowledge Graph - Fall 2026-2027.pdf",
+        "title": "PowerPoint Presentation",
+        "thumbnail": "courses/introduction-to-social-networks/thumbnails/a2fb476e5de25744.png"
+      },
+      {
         "name": "Lecture 9 - Network Centrality 2.pdf",
         "title": "PowerPoint Presentation",
         "thumbnail": "courses/introduction-to-social-networks/thumbnails/ca83958b0ab05e5e.png"
