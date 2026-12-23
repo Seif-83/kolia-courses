@@ -241,6 +241,14 @@ h1 {
   font-size: .82rem; font-weight: 700; cursor: pointer;
 }
 .send-download-pdf:hover { background: rgba(255,255,255,.22); }
+.lecture-summary {
+  display: block; width: calc(100% - 32px); margin: 0 16px 14px; padding: 9px 12px;
+  border: 1px solid rgba(255,255,255,.22); border-radius: 999px;
+  background: rgba(255,255,255,.12); color: var(--text);
+  font-size: .82rem; font-weight: 700; text-align: center; text-decoration: none;
+  box-sizing: border-box;
+}
+.lecture-summary:hover { background: rgba(255,255,255,.22); }
 .copy-status {
   position: fixed; left: 50%; bottom: 24px; z-index: 100;
   max-width: calc(100% - 32px); transform: translate(-50%, 20px);

@@ -142,7 +142,15 @@
               class: "send-download-pdf",
               type: "button",
               onclick: () => sendPdf(c, f)
-            }, "Copy")
+            }, "Copy"),
+            f.summaryUrl
+              ? h("a", {
+                  class: "lecture-summary",
+                  href: f.summaryUrl,
+                  target: "_blank",
+                  rel: "noopener noreferrer"
+                }, "ملخص المحاضرة")
+              : ""
           )
         )
       ));

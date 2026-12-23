@@ -152,7 +152,8 @@ window.COURSES = [
       {
         "name": "FCDS GN Lecture 10 - Knowledge Graph - Fall 2026-2027.pdf",
         "title": "PowerPoint Presentation",
-        "thumbnail": "courses/introduction-to-social-networks/thumbnails/a2fb476e5de25744.png"
+        "thumbnail": "courses/introduction-to-social-networks/thumbnails/a2fb476e5de25744.png",
+        "summaryUrl": "https://chatgpt.com/share/6b2c0531-772c-83e8-aba8-f6366005f9bd"
       },
       {
         "name": "Lecture 9 - Network Centrality 2.pdf",
