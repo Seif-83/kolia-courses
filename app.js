@@ -1,5 +1,5 @@
 (function () {
-  const courses = window.COURSES || [];
+  let courses = window.COURSES || [];
   const app = document.getElementById("app");
   const viewer = document.getElementById("viewer");
   const frame = document.getElementById("viewer-frame");
@@ -17,8 +17,8 @@
     return el;
   }
 
-  const fileName = f => typeof f === "string" ? f : f.name;
-  const fileTitle = f => typeof f === "string" ? prettyName(f) : (f.title || prettyName(f.name));
+  const fileName = f => typeof f === "string" ? f : (f.name || f.handle?.name);
+  const fileTitle = f => typeof f === "string" ? prettyName(f) : (f.title || prettyName(fileName(f)));
   const fileThumb = f => typeof f === "string" ? "" : (f.thumbnail || "");
   const prettyName = f => f.replace(/\.pdf$/i, "").replace(/[_]+/g, " ");
   const filePath = (c, f) => "courses/" + c.folder + "/" + encodeURIComponent(fileName(f));
@@ -31,16 +31,28 @@
 
   async function sendPdf(c, f) {
     const name = fileName(f);
-    const pdfUrl = new URL(filePath(c, f), location.href).href;
     copyStatus.textContent = "Preparing PDF...";
     copyStatus.classList.add("visible");
 
     try {
-      if (location.protocol === "file:") {
-        throw new Error("Open the website through Live Server or HTTPS.");
+      let pdf;
+      let pdfUrl;
+      if (f.handle || f.file) {
+        const file = f.handle ? await f.handle.getFile() : f.file;
+        pdf = file.type === "application/pdf"
+          ? file
+          : new Blob([file], { type: "application/pdf" });
+      } else {
+        pdfUrl = new URL(filePath(c, f), location.href).href;
+        const response = await fetch(pdfUrl);
+        if (!response.ok) throw new Error("Could not read the PDF file.");
+        const blob = await response.blob();
+        pdf = blob.type === "application/pdf"
+          ? blob
+          : new Blob([blob], { type: "application/pdf" });
       }
 
-      if (navigator.share) {
+      if (!(f.handle || f.file) && navigator.share) {
         let canShareUrl = true;
         if (navigator.canShare) {
           try {
@@ -58,7 +70,7 @@
         }
       }
 
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      if (!(f.handle || f.file) && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
         try {
           await navigator.clipboard.writeText(pdfUrl);
           copyStatus.textContent = "PDF link copied.";
@@ -67,13 +79,6 @@
           // Continue with download if clipboard access is unavailable.
         }
       }
-
-      const response = await fetch(pdfUrl);
-      if (!response.ok) throw new Error("Could not read the PDF file.");
-      const blob = await response.blob();
-      const pdf = blob.type === "application/pdf"
-        ? blob
-        : new Blob([blob], { type: "application/pdf" });
 
       const downloadUrl = URL.createObjectURL(pdf);
       const link = document.createElement("a");
@@ -94,6 +99,95 @@
     }
   }
 
+  const folderDb = {
+    open() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open("kolia-courses", 1);
+        request.onupgradeneeded = () => request.result.createObjectStore("folders");
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => resolve(request.result);
+      });
+    },
+    async get(key) {
+      const db = await this.open();
+      return new Promise((resolve, reject) => {
+        const request = db.transaction("folders").objectStore("folders").get(key);
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => resolve(request.result);
+      });
+    },
+    async set(key, value) {
+      const db = await this.open();
+      return new Promise((resolve, reject) => {
+        const transaction = db.transaction("folders", "readwrite");
+        transaction.objectStore("folders").put(value, key);
+        transaction.oncomplete = () => resolve();
+        transaction.onerror = () => reject(transaction.error);
+      });
+    }
+  };
+
+  async function loadLocalCourses(root) {
+    if (!root) return;
+    for (const course of courses) {
+      try {
+        const directory = await root.getDirectoryHandle(course.folder);
+        const handles = [];
+        for await (const entry of directory.values()) {
+          if (entry.kind === "file" && entry.name.toLowerCase().endsWith(".pdf")) handles.push(entry);
+        }
+        handles.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+        const known = new Map(course.files.map(file => [fileName(file), file]));
+        course.files = handles.map(handle => {
+          const existing = known.get(handle.name);
+          return existing
+            ? { ...existing, handle }
+            : { name: handle.name, title: prettyName(handle.name), handle };
+        });
+      } catch (_) {}
+    }
+  }
+
+  async function chooseCoursesFolder() {
+    if (!window.showDirectoryPicker) {
+      copyStatus.textContent = "Folder selection is not supported by this browser.";
+      copyStatus.classList.add("visible");
+      window.setTimeout(() => copyStatus.classList.remove("visible"), 3500);
+      return;
+    }
+    try {
+      const root = await window.showDirectoryPicker({ mode: "read" });
+      await folderDb.set("courses-root", root);
+      await loadLocalCourses(root);
+      route();
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        copyStatus.textContent = error.message || "Could not open the courses folder.";
+        copyStatus.classList.add("visible");
+        window.setTimeout(() => copyStatus.classList.remove("visible"), 3500);
+      }
+    }
+  }
+
+  function chooseCoursesFolderFallback(event) {
+    const files = Array.from(event.target.files || []);
+    for (const course of courses) {
+      const matches = files.filter(file => {
+        const relative = file.webkitRelativePath || file.name;
+        return relative.split(/[\\/]/).includes(course.folder);
+      }).filter(file => file.name.toLowerCase().endsWith(".pdf"));
+      if (!matches.length) continue;
+      const known = new Map(course.files.map(file => [fileName(file), file]));
+      course.files = matches.map(file => {
+        const existing = known.get(file.name);
+        return existing
+          ? { ...existing, file }
+          : { name: file.name, title: prettyName(file.name), file };
+      });
+    }
+    route();
+  }
+
   /* ---------- home ---------- */
   function renderHome() {
     document.title = "My Courses";
@@ -108,6 +202,16 @@
     app.replaceChildren(
       h("h1", {}, "My courses"),
       h("p", { class: "lede" }, "Pick a course to open its PDFs."),
+      window.showDirectoryPicker
+        ? h("button", { class: "pill glass", type: "button", onclick: chooseCoursesFolder }, "Choose courses folder")
+        : h("input", {
+            class: "pill glass",
+            type: "file",
+            webkitdirectory: "",
+            directory: "",
+            multiple: "",
+            onchange: chooseCoursesFolderFallback
+          }),
       grid
     );
   }
@@ -160,8 +264,8 @@
             ? h("strong", {}, "No match")
             : [
                 h("strong", {}, "No PDFs yet"),
-                "Put your files in ", h("code", {}, "courses/" + c.folder + "/"),
-                " then run ", h("code", {}, "update.py"), "."
+                "Put PDF files in ", h("code", {}, "courses/" + c.folder + "/"),
+                " then choose the courses folder."
               ],
           c.files.length ? "Try a different word." : ""
         ));
@@ -185,11 +289,21 @@
   }
 
   /* ---------- viewer ---------- */
-  function openPdf(c, f) {
-    const url = filePath(c, f);
+  let viewerObjectUrl = "";
+  async function openPdf(c, f) {
+    let url;
+    if (f.handle || f.file) {
+      const file = f.handle ? await f.handle.getFile() : f.file;
+      if (viewerObjectUrl) URL.revokeObjectURL(viewerObjectUrl);
+      viewerObjectUrl = URL.createObjectURL(file);
+      url = viewerObjectUrl;
+    } else {
+      url = filePath(c, f);
+    }
     document.getElementById("viewer-title").textContent = fileTitle(f);
     document.getElementById("viewer-open").href = url;
     document.getElementById("viewer-download").href = url;
+    document.getElementById("viewer-download").download = fileName(f);
     frame.src = url;
     document.documentElement.classList.add("viewer-open");
     document.body.classList.add("viewer-open");
@@ -199,6 +313,10 @@
     document.documentElement.classList.remove("viewer-open");
     document.body.classList.remove("viewer-open");
     frame.src = "about:blank";
+    if (viewerObjectUrl) {
+      URL.revokeObjectURL(viewerObjectUrl);
+      viewerObjectUrl = "";
+    }
   });
   document.getElementById("viewer-close").addEventListener("click", () => viewer.close());
   viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
@@ -220,7 +338,17 @@
     window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", route);
-  route();
+  (async () => {
+    try {
+      const root = await folderDb.get("courses-root");
+      if (root) {
+        let permission = await root.queryPermission({ mode: "read" });
+        if (permission === "prompt") permission = await root.requestPermission({ mode: "read" });
+        if (permission === "granted") await loadLocalCourses(root);
+      }
+    } catch (_) {}
+    route();
+  })();
 
   if ("serviceWorker" in navigator && (location.protocol === "http:" || location.protocol === "https:")) {
     window.addEventListener("load", () => {

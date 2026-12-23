@@ -1,7 +1,8 @@
 HOW TO USE
-1. Put your PDFs inside the matching folder in  courses/
-2. Double-click  update.bat  (or run: python update.py)
-3. Open  index.html  in your browser (refresh if already open)
+1. Put your PDFs inside the matching folder in courses/
+2. Open the website and click "Choose courses folder"
+3. Select the courses/ folder
 
-Repeat steps 1-2 whenever you add, rename or delete a PDF.
-To add a new course, edit the COURSES list at the top of update.py.
+PDFs are discovered by the front-end; no update script or server is required.
+Folder selection requires a Chromium-based browser. Some browsers need HTTPS or localhost
+and may not support folder selection from a file:// page.
