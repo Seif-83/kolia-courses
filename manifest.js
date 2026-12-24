@@ -137,17 +137,21 @@ window.COURSES = [
       {
         "name": "FCDS GN Lecture 6 - Network Centrality - Fall 2026-2027.pdf",
         "title": "PowerPoint Presentation",
-        "thumbnail": "courses/introduction-to-social-networks/thumbnails/bcf5f16fb58fb0a4.png"
+        "thumbnail": "courses/introduction-to-social-networks/thumbnails/bcf5f16fb58fb0a4.png",
+        "summaryUrl": "https://chatgpt.com/c/6b2c6253-d84c-83e8-bcef-d6c6993eaa67"
+
       },
       {
         "name": "FCDS GN Lecture 7 - The Web as a Graph - Fall 2026-2027.pdf",
         "title": "PowerPoint Presentation",
-        "thumbnail": "courses/introduction-to-social-networks/thumbnails/754e41de0d845af4.png"
+        "thumbnail": "courses/introduction-to-social-networks/thumbnails/754e41de0d845af4.png",
+        "summaryUrl": "https://chatgpt.com/c/6b2c634b-dc38-83ea-a807-b6714a0061e6"
       },
       {
         "name": "FCDS GN Lecture 8 - Community Detection - Fall 2026-2027.pdf",
         "title": "Community",
-        "thumbnail": "courses/introduction-to-social-networks/thumbnails/64290a6e94e76909.png"
+        "thumbnail": "courses/introduction-to-social-networks/thumbnails/64290a6e94e76909.png",
+        "summaryUrl": "https://chatgpt.com/c/6b2c6387-660c-83e8-a529-8d6658728d5b"
       },
       {
         "name": "FCDS GN Lecture 10 - Knowledge Graph - Fall 2026-2027.pdf",
@@ -158,7 +162,8 @@ window.COURSES = [
       {
         "name": "Lecture 9 - Network Centrality 2.pdf",
         "title": "PowerPoint Presentation",
-        "thumbnail": "courses/introduction-to-social-networks/thumbnails/ca83958b0ab05e5e.png"
+        "thumbnail": "courses/introduction-to-social-networks/thumbnails/ca83958b0ab05e5e.png",
+        "summaryUrl": "https://chatgpt.com/c/6b2c62eb-f8ec-83e8-bab5-9c03b1342956"
       }
     ]
   },
